@@ -1,0 +1,45 @@
+{
+  "name": "uchcharan-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for uchcharan: lets Claude, Cursor and other AI apps make Hindi, Marathi and Indian English text speakable (₹, lakh/crore, dates, OTP, phone and policy numbers) before ElevenLabs or any TTS.",
+  "type": "module",
+  "main": "server.js",
+  "exports": "./server.js",
+  "bin": {
+    "uchcharan-mcp": "bin.js"
+  },
+  "files": [
+    "server.js",
+    "bin.js",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "uchcharan": "^0.3.1"
+  },
+  "mcpName": "io.github.densa850-lab/uchcharan",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "tts",
+    "elevenlabs",
+    "hindi",
+    "marathi",
+    "text-normalization",
+    "voice-ai"
+  ],
+  "license": "MIT",
+  "homepage": "https://uchcharan.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/densa850-lab/uchcharan.git",
+    "directory": "mcp"
+  },
+  "funding": "https://github.com/sponsors/densa850-lab"
+}

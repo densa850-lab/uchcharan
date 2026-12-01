@@ -167,6 +167,13 @@ export function buildRules(L, opts) {
       re: re(String.raw`(?<![\d.,])(\d{4,8})(?=\s+(?:is your|is the|आपका|आपकी|यह आपका|ये आपका|हा तुमचा|तुमचा|हा)\s+(?:OTP|otp|one[- ]time password|verification code|code|ओटीपी|कोड)(?![A-Za-z]))`),
       fn: (m, [d]) => digitsToWords(d, L),
     },
+    {
+      // Policy / account / order / customer / reference IDs: always digit by digit, with no
+      // phone-style pause, even when the number starts with 6-9 or is short.
+      name: 'id-number',
+      re: re(String.raw`(?<![A-Za-z${DEV}])((?:(?:[Pp]olicy|[Aa]ccount|A\/[Cc]|[Ll]oan(?:\s+[Aa]ccount)?|[Oo]rder|[Cc]ustomer|[Cc]onsumer|[Rr]eference|[Rr]ef|[Aa]pplication|[Rr]egistration|[Tt]icket|[Bb]ooking|[Ii]nvoice|[Mm]ember(?:ship)?|[Ff]olio|[Cc]laim|[Cc]ase|[Tt]racking|[Tt]ransaction|[Cc]omplaint|[Ss]ervice\s+[Rr]equest)\s*(?:[Nn]o\.?|[Nn]umber|ID|[Ii]d|#)|(?:पॉलिसी|खाता|खाते|लोन\s+खाता|ऑर्डर|ग्राहक|संदर्भ|आवेदन|टिकट|बुकिंग|शिकायत|तक्रार|अर्ज)\s*(?:नंबर|क्रमांक|संख्या|आईडी)?))(\s*[:\-]?\s*)(\d{5,})(?![\d.,]\d|\d)`),
+      fn: (m, [k, sep, d]) => `${k.replace(/\s*(?:[Nn]o\.?|#)$/, ` ${L.number}`)}${sep || ' '}${digitsToWords(d, L)}`,
+    },
     { name: 'number-sign', re: re(String.raw`(?<![A-Za-z])(?:No\.|#)\s*(?=\d)`), fn: () => `${L.number} ` },
     {
       name: 'date',
@@ -275,6 +282,12 @@ export function buildRules(L, opts) {
         return [...m].map((c) => L.letters[c] ?? c).join(' ');
       },
     },
+    ...(L.caseEndings || []).map(([pat, rep]) => ({
+      // Grammar after a spoken amount, e.g. Marathi "रुपये चे" → "रुपयांचे".
+      name: 'case-ending',
+      re: re(pat),
+      fn: (m, groups) => rep.replace(/\$(\d)/g, (_, i) => groups[Number(i) - 1] ?? ''),
+    })),
     { name: 'symbol', re: re(String.raw`\s&\s`), fn: () => ` ${L.and} ` },
   ];
 }

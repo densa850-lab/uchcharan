@@ -105,3 +105,19 @@ test('letter + number codes', () => {
   eq(hi('मशीन पर error code E4 दिख रहा है।'), 'मशीन पर error code ई चार दिख रहा है।');
   eq(en('seat A12'), 'seat A twelve');
 });
+
+// v0.3.1
+test('ID numbers after policy/account/order words are read digit by digit, no phone pause', () => {
+  assert.equal(normalize('Policy number 7745120938.', { lang: 'en' }), 'Policy number seven seven four five one two zero nine three eight.');
+  assert.equal(normalize('Your policy no. 9876543210 is renewed', { lang: 'en' }), 'Your policy number nine eight seven six five four three two one zero is renewed');
+  assert.equal(normalize('पॉलिसी नंबर 9876543210 है', { lang: 'hi' }), 'पॉलिसी नंबर नौ आठ सात छह पाँच चार तीन दो एक शून्य है');
+  assert.equal(normalize('तक्रार क्रमांक 98765 आहे', { lang: 'mr' }), 'तक्रार क्रमांक नऊ आठ सात सहा पाच आहे');
+  // A bare mobile number still gets its pause.
+  assert.equal(normalize('Call 9876543210 now', { lang: 'en' }), 'Call nine eight seven six five, four three two one zero now');
+});
+
+test('Marathi amounts take the right case ending', () => {
+  assert.equal(normalize('₹2,499 चे पेमेंट', { lang: 'mr' }), 'दोन हजार चारशे नव्व्याण्णव रुपयांचे पेमेंट');
+  assert.equal(normalize('₹500 पर्यंत', { lang: 'mr' }), 'पाचशे रुपयांपर्यंत');
+  assert.equal(normalize('₹1.5 lakh पासून', { lang: 'mr' }), 'दीड लाख रुपयांपासून');
+});

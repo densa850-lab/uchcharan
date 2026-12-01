@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.densa850-lab/uchcharan",
+  "title": "uchcharan (उच्चारण)",
+  "description": "Make Hindi, Marathi and Indian English text speakable before text-to-speech: ₹, lakh/crore, dates, OTP, phone and policy numbers.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/densa850-lab/uchcharan",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "websiteUrl": "https://uchcharan.dev",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "uchcharan-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

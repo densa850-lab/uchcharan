@@ -29,7 +29,7 @@ normalize('आपका ₹2,500 का EMI 05/12/2026 को due है।');
 // → 'आपका दो हज़ार पाँच सौ रुपये का ई एम आई पाँच दिसंबर दो हज़ार छब्बीस को due है।'
 
 normalize('₹1.5 lakh पासून, दुकान 7:00 PM पर्यंत', { lang: 'mr' });
-// → 'दीड लाख रुपये पासून, दुकान संध्याकाळी सात वाजेपर्यंत'
+// → 'दीड लाख रुपयांपासून, दुकान संध्याकाळी सात वाजेपर्यंत'
 
 normalize('Your order of Rs. 1,25,000 arrives on 25/11/2026 at 5:30 pm.', { lang: 'en' });
 // → 'Your order of one lakh twenty five thousand rupees arrives on twenty fifth November twenty twenty six at five thirty P M.'
@@ -58,6 +58,16 @@ echo "PNR 4521879630" | npx uchcharan --explain
 | `digitRunMin` | `6` | digit strings this long (PNR, OTP, account, PIN) are read digit by digit |
 | `vehicleDigits` | `'digits'` | last part of a number plate: `'digits'` (एक दो तीन चार) or `'pairs'` (बारह चौंतीस) |
 | `explain` | `false` | return `{ text, changes }` instead of a string |
+
+## Use it from Claude, Cursor and other AI apps (MCP)
+
+[`uchcharan-mcp`](mcp/) gives AI assistants a `normalize_for_tts` tool, so text is made speakable before it goes to ElevenLabs or any TTS. In Claude Desktop, add this to your config:
+
+```json
+{ "mcpServers": { "uchcharan": { "command": "npx", "args": ["-y", "uchcharan-mcp"] } } }
+```
+
+See [mcp/README.md](mcp/README.md) for Claude Code, Cursor and the ElevenLabs workflow.
 
 ## What it handles
 

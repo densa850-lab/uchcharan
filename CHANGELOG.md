@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (2 Dec 2026)
+
+- Policy, account, order, customer, reference, ticket and complaint numbers are read digit by digit with no phone-style pause, in English, Hindi and Marathi ("Policy number 9876543210").
+- Marathi amounts take the right case ending: "₹2,499 चे" → "…रुपयांचे", "₹500 पर्यंत" → "पाचशे रुपयांपर्यंत".
+- New: uchcharan-mcp, a Model Context Protocol server so Claude, Cursor and other AI apps can normalize text before text-to-speech (see mcp/).
+
 ## 0.3.0 (28 Nov 2026)
 
 Added

@@ -1,6 +1,6 @@
 {
   "name": "uchcharan",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Make any TTS speak Indian text correctly. Normalizes ₹ amounts, lakh/crore, dates, times, phone numbers, PNR/OTP, %, units, UPI IDs, train and vehicle numbers and acronyms into spoken Hindi, Marathi and Indian English.",
   "type": "module",
   "main": "src/index.js",
@@ -15,7 +15,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test",
+    "test": "node --test test/*.test.js",
     "demo": "node examples/demo.js"
   },
   "engines": {

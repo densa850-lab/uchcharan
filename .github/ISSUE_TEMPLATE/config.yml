@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Hosted API, plans and business help
+    url: https://uchcharan.dev
+    about: Pricing, API keys, and help integrating uchcharan into your voice agent.
+  - name: Report a security problem privately
+    url: https://github.com/densa850-lab/uchcharan/security/advisories/new
+    about: Please do not report security issues in public.

@@ -4,7 +4,7 @@
 import { createInterface } from 'node:readline';
 import { normalize, detectLang } from 'uchcharan';
 
-const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 const LANGS = ['auto', 'hi', 'mr', 'en'];
 const MAX_CHARS = 20000;
 const MAX_ITEMS = 200;
@@ -72,7 +72,7 @@ export const TOOLS = [
 const INSTRUCTIONS =
   'Call normalize_for_tts on any Hindi, Marathi or Indian English text that contains numbers, money, dates, ' +
   'times, codes or IDs before passing it to a text-to-speech or voiceover tool, and send the converted text ' +
-  'to the speech tool. Hosted API, higher limits and business help: https://uchcharan.dev';
+  'to the speech tool. Hosted API, hosted MCP server, higher limits and business help: https://uchcharan.dev';
 
 class ToolError extends Error {}
 

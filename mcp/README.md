@@ -58,6 +58,38 @@ Your assistant calls `normalize_for_tts` first and sends the converted text to E
 | `normalize_batch` | Converts a list of lines, for example a whole voiceover script. |
 | `detect_language` | Says whether text should be read as Hindi, Marathi or English. |
 
+## Hosted server (no install)
+
+For apps that connect to MCP servers by URL, or teams that don't want Node on every machine, use the hosted server with your API key from **[uchcharan.dev](https://uchcharan.dev)** (free key available):
+
+```
+URL:    https://uchcharan.dev/mcp
+Header: Authorization: Bearer <your-key>
+```
+
+Claude Code:
+
+```bash
+claude mcp add --transport http uchcharan https://uchcharan.dev/mcp --header "Authorization: Bearer <your-key>"
+```
+
+If your app can't send headers, add the key to the URL instead: `https://uchcharan.dev/mcp?key=<your-key>` (keep that URL private). Hosted usage counts against your plan, the same as the REST API.
+
+### Run your own hosted server
+
+`uchcharan-mcp/http` exports a Node `(req, res)` handler for MCP Streamable HTTP. You supply the key check:
+
+```js
+import { createHttpHandler } from 'uchcharan-mcp/http';
+
+export default createHttpHandler({
+  validateKey: async (key) => ({ ok: key === process.env.MY_KEY }),
+  recordUsage: async (key, { tool, chars }) => {},   // optional
+});
+```
+
+`examples/dev-http.js` runs one locally (`npm run dev:http`, key `test_key`).
+
 ## Need it in production?
 
 The same engine is available as a hosted API with keys, usage limits and help integrating it into your voice agent: **[uchcharan.dev](https://uchcharan.dev)**. The library itself is [`uchcharan`](https://www.npmjs.com/package/uchcharan) on npm (MIT).

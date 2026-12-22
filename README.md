@@ -69,6 +69,10 @@ echo "PNR 4521879630" | npx uchcharan --explain
 
 See [mcp/README.md](mcp/README.md) for Claude Code, Cursor and the ElevenLabs workflow.
 
+[![densa850-lab/uchcharan MCP server](https://glama.ai/mcp/servers/densa850-lab/uchcharan/badges/score.svg)](https://glama.ai/mcp/servers/densa850-lab/uchcharan)
+
+On [its Glama listing](https://glama.ai/mcp/servers/densa850-lab/uchcharan) you can browse the server's tools, check its quality score and try it online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
+
 ## What it handles
 
 | Input | Hindi | Marathi |

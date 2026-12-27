@@ -174,6 +174,20 @@ export function buildRules(L, opts) {
       re: re(String.raw`(?<![A-Za-z${DEV}])((?:(?:[Pp]olicy|[Aa]ccount|A\/[Cc]|[Ll]oan(?:\s+[Aa]ccount)?|[Oo]rder|[Cc]ustomer|[Cc]onsumer|[Rr]eference|[Rr]ef|[Aa]pplication|[Rr]egistration|[Tt]icket|[Bb]ooking|[Ii]nvoice|[Mm]ember(?:ship)?|[Ff]olio|[Cc]laim|[Cc]ase|[Tt]racking|[Tt]ransaction|[Cc]omplaint|[Ss]ervice\s+[Rr]equest)\s*(?:[Nn]o\.?|[Nn]umber|ID|[Ii]d|#)|(?:पॉलिसी|खाता|खाते|लोन\s+खाता|ऑर्डर|ग्राहक|संदर्भ|आवेदन|टिकट|बुकिंग|शिकायत|तक्रार|अर्ज)\s*(?:नंबर|क्रमांक|संख्या|आईडी)?))(\s*[:\-]?\s*)(\d{5,})(?![\d.,]\d|\d)`),
       fn: (m, [k, sep, d]) => `${k.replace(/\s*(?:[Nn]o\.?|#)$/, ` ${L.number}`)}${sep || ' '}${digitsToWords(d, L)}`,
     },
+    {
+      // Toll-free / shared-cost numbers: 1800 123 4567, 1800-11-4000, 1860 266 2666.
+      // Read digit by digit, with a short pause wherever the text has a gap.
+      name: 'toll-free',
+      re: re(String.raw`(?<![\d.,+]|\d[\s-])(18[06]0(?:[\s-]\d{2,7}){1,3})(?![\d%]|[.,\/:-]\d|[\s-]\d)`),
+      fn: (m, [n], _L, input) => {
+        const rest = n.replace(/\D/g, '').length - 4;
+        // Short bank numbers ("1800 1234") look like two plain numbers, so they need a helpline word nearby.
+        const short = rest === 4 && /^\d{4} \d{4}$/.test(n)
+          && /toll[\s-]?free|helpline|customer care|\bcall\b|\bdial\b|कॉल|टोल|हेल्पलाइन|हेल्पलाईन|फोन|फ़ोन/iu.test(input);
+        if (rest !== 6 && rest !== 7 && !short) return m;
+        return n.split(/[\s-]/).map((g) => digitsToWords(g, L)).join(', ');
+      },
+    },
     { name: 'number-sign', re: re(String.raw`(?<![A-Za-z])(?:No\.|#)\s*(?=\d)`), fn: () => `${L.number} ` },
     {
       name: 'date',

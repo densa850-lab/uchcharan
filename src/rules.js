@@ -188,6 +188,20 @@ export function buildRules(L, opts) {
         return n.split(/[\s-]/).map((g) => digitsToWords(g, L)).join(', ');
       },
     },
+    {
+      // Landlines with an STD code: 022 4040 1234, 0253-2345678, (022) 24567890, +91 22 4040 1234.
+      // Only when the digits add up to a full Indian number; mobiles are handled by the phone rule.
+      name: 'landline',
+      re: re(String.raw`(?<![\d.,+(]|\d[\s-])(\+91[\s-])?(\(0[1-8]\d{1,3}\)|0?[1-8]\d{1,3})([\s-]?\d{2,8}(?:[\s-]\d{2,4}){0,2})(?![\d%]|[.,\/:-]\d|[\s-]\d)`),
+      fn: (m, [cc, std, rest]) => {
+        const code = std.replace(/[()]/g, '');
+        const total = (code + rest).replace(/\D/g, '').length;
+        const gap = std.startsWith('(') || /^[\s-]/.test(rest);
+        if (!gap || (code.startsWith('0') ? total !== 11 : !cc || total !== 10)) return m;
+        const groups = [code, ...rest.split(/[\s-]/).filter(Boolean)].map((g) => digitsToWords(g, L)).join(', ');
+        return cc ? `${L.plus} ${digitsToWords('91', L)}, ${groups}` : groups;
+      },
+    },
     { name: 'number-sign', re: re(String.raw`(?<![A-Za-z])(?:No\.|#)\s*(?=\d)`), fn: () => `${L.number} ` },
     {
       name: 'date',

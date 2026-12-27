@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 (27 Dec 2026)
+
+- Toll-free and shared-cost numbers with spaces or hyphens (1800 123 4567, 1800-11-4000, 1860 266 2666) are read digit by digit, with a short pause at each gap.
+- Landline numbers with an STD code (022 4040 1234, 0253-2345678, (022) 24567890) are read digit by digit.
+
 ## 0.3.1 (2 Dec 2026)
 
 - Policy, account, order, customer, reference, ticket and complaint numbers are read digit by digit with no phone-style pause, in English, Hindi and Marathi ("Policy number 9876543210").
